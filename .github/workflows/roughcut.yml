@@ -1,0 +1,78 @@
+# .github/workflows/roughcut.yml — 初剪機 cloud pipeline (free CPU cloud).
+# Triggered by studio via repository_dispatch(event_type=roughcut-job) when an
+# editor submits a raw. Runs the whole headless pipeline and reports back to
+# studio; no Mac, no GPU (Light-ASD runs on CPU).
+name: roughcut-pipeline
+on:
+  repository_dispatch:
+    types: [roughcut-job]
+
+concurrency:
+  group: roughcut-${{ github.event.client_payload.jobId }}
+  cancel-in-progress: false
+
+jobs:
+  cut:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write        # let the auto GITHUB_TOKEN create the result Release
+    # 300min: long raws (8min+ 口播) legitimately need 2-3h of Light-ASD on the
+    # free 4-vCPU runner — 90min killed the editor's first real job at 加载 95%.
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: System deps (ffmpeg)
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # cache pip wheels + the modelscope/funasr model downloads (CAM++/FSMN-VAD)
+      - name: Cache pip
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: rc-pip-${{ hashFiles('requirements-merged.txt') }}
+      - name: Cache models
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/modelscope
+          key: rc-modelscope-v1
+
+      - name: Install python deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-merged.txt
+
+      - name: Run rough-cut pipeline
+        env:
+          # This repo is PUBLIC — the dispatch payload carries ONLY jobId +
+          # studioUrl. The runner PULLS the raw source URL, 编导原稿 and filename
+          # from studio (POST /api/roughcut/worker/job, secret-authed). Nothing
+          # private is ever in this workflow's env or logs.
+          JOB_ID: ${{ github.event.client_payload.jobId }}
+          # STUDIO_URL is PINNED to a repo variable, NOT read from the (public,
+          # attacker-settable) client_payload — this is where the worker secret
+          # gets sent, so it must never be redirectable. jobId is the only
+          # payload value used, and only as an API body param (never shell/ref).
+          STUDIO_URL: ${{ vars.STUDIO_URL }}
+          ROUGHCUT_WORKER_SECRET: ${{ secrets.ROUGHCUT_WORKER_SECRET }}
+          ROUGHCUT_LLM_ENDPOINT: ${{ vars.STUDIO_URL }}/api/roughcut/write-script
+          # Results go to a SEPARATE PRIVATE repo (never this public one), pushed
+          # with a cross-repo PAT — the auto GITHUB_TOKEN can't reach it.
+          RESULT_REPO: jasonsayy/roughcut-pipeline
+          RESULT_REPO_TOKEN: ${{ secrets.RESULT_REPO_TOKEN }}
+          # Lark: user token downloads team files (app/tenant token is drive-scope
+          # blocked); app creds kept as fallback. Refreshed into the secret.
+          LARK_USER_TOKEN: ${{ secrets.LARK_USER_TOKEN }}
+          LARK_APP_ID: ${{ secrets.LARK_APP_ID }}
+          LARK_APP_SECRET: ${{ secrets.LARK_APP_SECRET }}
+          # AssemblyAI + Gemini keys the pipeline needs
+          ASSEMBLYAI_API_KEY: ${{ secrets.ASSEMBLYAI_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # single merged env: point the pipeline's sub-interpreters at THIS python
+          ROUGHCUT_VPY: python
+          ROUGHCUT_ASD_PY: python
+        run: python ci_run.py
