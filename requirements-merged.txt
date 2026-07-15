@@ -1,0 +1,235 @@
+# requirements-merged.txt — single CI venv (python 3.11) that satisfies BOTH
+# the ai-edit pipeline venv (cutgen/qc/transcribe: modelscope CAM++, funasr VAD,
+# librosa, zhconv, torch) AND the Light-ASD venv (torch, opencv, scenedetect,
+# s3fd face-det). Union of requirements-aiedit.txt + requirements-asd.txt.
+#
+# MERGE RULE: where a package is pinned in BOTH files with different versions,
+# the ai-edit pin wins (it is the heavier, more constrained env). The ASD pins
+# are minor patch bumps of the same major.minor and Light-ASD is not sensitive
+# to them (it only needs torch/opencv/scenedetect to import + run on CPU).
+#
+# Version conflicts resolved in favor of ai-edit (asd pin shown for the record):
+#   certifi: kept certifi==2026.5.20  (asd wanted certifi==2026.6.17)
+#   click: kept click==8.4.1  (asd wanted click==8.4.2)
+#   fsspec: kept fsspec==2024.6.1  (asd wanted fsspec==2026.6.0)
+#   narwhals: kept narwhals==2.22.1  (asd wanted narwhals==2.23.0)
+#   opencv-python: kept opencv-python==4.10.0.84  (asd wanted opencv-python==4.11.0.86)
+#   pillow: kept pillow==12.2.0  (asd wanted pillow==12.3.0)
+#   scenedetect: kept scenedetect==0.6.6  (asd wanted scenedetect==0.6)
+#   torch: kept torch==2.12.0  (asd wanted torch==2.12.1)
+#   torchvision: kept torchvision==0.27.0  (asd wanted torchvision==0.27.1)
+# Packages contributed ONLY by the ASD env: av
+#
+# DROPPED: `typing==3.10.0.0` — the ai-edit freeze captured the PyPI `typing`
+# backport, which is a Python-2-only shim (max published 3.7.4.3) and is
+# unsatisfiable on 3.11 (`typing` is stdlib there). Installing it would also
+# shadow the stdlib module. Removed; validated the pipeline runs without it.
+# DROPPED: `video-use==0.1.0` — a PRIVATE/local package (no PyPI distribution) that
+# the ai-edit env happened to have; NOT imported by the rough-cut pipeline. Removed.
+# DROPPED: `opencv-python-headless==4.13.0.92` — TRUE CONFLICT. It requires numpy>=2,
+# but the env is pinned numpy==1.26.4 and clearvoice/deepfilternet hard-require
+# numpy<2.0, so the resolver is impossible with it in. It is also a redundant THIRD
+# cv2 provider (opencv-python 4.10 + opencv-contrib-python 4.11 remain, both numpy<2
+# compatible and enough for Light-ASD's `import cv2`). The Mac env only "worked"
+# because it was built incrementally, never co-resolved. Removed to make CI resolvable.
+# DROPPED: the pyannote diarization stack (pyannote.audio 3.1.1, pyannote-core 6.0.1,
+# pyannote-database, pyannote-metrics, pyannote-pipeline, pyannoteai-sdk) — TRUE
+# CONFLICT: pyannote-core 6.0.1 requires numpy>=2.0, again irreconcilable with the
+# numpy==1.26.4 / numpy<2.0 floor the audio stack needs. The rough-cut pipeline does
+# NOT import pyannote (speaker ID uses modelscope CAM++, VAD uses funasr FSMN-VAD),
+# so the whole family is dropped. The captured ai-edit freeze was internally
+# inconsistent (numpy 1.26.4 could never co-resolve with pyannote-core>=6 or
+# opencv-headless>=4.13); these 3 removals make it a clean, installable single env.
+#
+# NOTE: pins were captured on macOS arm64. On CI (Linux x86_64) pip pulls the
+# manylinux CPU wheels for the same versions; torch/torchvision resolve to CPU
+# builds. modelscope CAM++ + funasr FSMN-VAD models are NOT vendored here — they
+# download to ~/.cache/modelscope (~1GB) on first use; CI must allow that.
+
+absl-py==2.4.0
+addict==2.4.0
+aiohappyeyeballs==2.6.2
+aiohttp==3.14.1
+aiosignal==1.4.0
+alembic==1.18.5
+aliyun-python-sdk-core==2.16.0
+aliyun-python-sdk-kms==2.16.5
+annotated-doc==0.0.4
+antlr4-python3-runtime==4.9.3
+anyio==4.14.0
+appdirs==1.4.4
+asteroid-filterbanks==0.4.0
+attrs==26.1.0
+audeer==2.4.0
+audiofile==1.6.1
+audioread==3.1.0
+audiostretchy==1.3.5
+audmath==1.4.4
+auto-editor==29.3.1
+av==17.1.0
+beautifulsoup4==4.15.0
+certifi==2026.5.20
+cffi==2.0.0
+charset-normalizer==3.4.7
+clearvoice==0.1.2
+click==8.4.1
+cloudpickle==3.1.2
+colorlog==6.10.1
+contourpy==1.3.3
+crcmod==1.7
+cryptography==49.0.0
+cycler==0.12.1
+datasets==2.21.0
+decorator==5.3.1
+DeepFilterLib==0.5.6
+DeepFilterNet==0.5.6
+demucs==4.0.1
+dill==0.3.8
+dora_search==0.1.12
+editdistance==0.8.1
+einops==0.8.2
+filelock==3.29.4
+fire==0.7.1
+flatbuffers==25.12.19
+fonttools==4.63.0
+frozenlist==1.8.0
+fsspec==2024.6.1
+funasr==1.3.9
+gdown==6.1.0
+googleapis-common-protos==1.75.0
+grpcio==1.81.1
+h11==0.16.0
+hdbscan==0.8.44
+hf-xet==1.5.1
+httpcore==1.0.9
+httpx==0.28.1
+huggingface_hub==1.19.0
+hydra-core==1.3.3
+HyperPyYAML==1.2.3
+idna==3.18
+ImageIO==2.37.3
+jaconv==0.5.0
+jamo==0.4.1
+jieba==0.42.1
+Jinja2==3.1.6
+jmespath==0.10.0
+joblib==1.5.3
+julius==0.2.8
+kaldiio==2.18.1
+kiwisolver==1.5.0
+lameenc==1.8.4
+lazy-loader==0.5
+librosa==0.10.2.post1
+lightning==2.6.5
+lightning-utilities==0.15.3
+llvmlite==0.47.0
+loguru==0.7.3
+Mako==1.3.12
+markdown-it-py==4.2.0
+MarkupSafe==3.0.3
+matplotlib==3.11.0
+mdurl==0.1.2
+mediapipe==0.10.35
+modelscope==1.37.1
+mpmath==1.3.0
+msgpack==1.2.0
+multidict==6.7.1
+multiprocess==0.70.16
+narwhals==2.22.1
+networkx==3.6.1
+noisereduce==3.0.3
+numba==0.65.1
+numpy==1.26.4
+omegaconf==2.3.1
+onnxruntime==1.27.0
+opencv-contrib-python==4.11.0.86
+opencv-python==4.10.0.84
+opentelemetry-api==1.43.0
+opentelemetry-exporter-otlp==1.43.0
+opentelemetry-exporter-otlp-proto-common==1.43.0
+opentelemetry-exporter-otlp-proto-grpc==1.43.0
+opentelemetry-exporter-otlp-proto-http==1.43.0
+opentelemetry-proto==1.43.0
+opentelemetry-sdk==1.43.0
+opentelemetry-semantic-conventions==0.64b0
+openunmix==1.3.0
+optuna==4.9.0
+oss2==2.19.1
+packaging==23.2
+pandas==3.0.3
+pillow==12.2.0
+platformdirs==4.10.0
+pooch==1.9.0
+primePy==1.3
+propcache==0.5.2
+protobuf==7.35.1
+pyarrow==24.0.0
+pycparser==3.0
+pycryptodome==3.23.0
+pydub==0.25.1
+Pygments==2.20.0
+pyjianyingdraft==0.2.6
+pyloudnorm==0.2.0
+pymediainfo==7.0.1
+pynndescent==0.6.0
+pyparsing==3.3.2
+PySocks==1.7.1
+python-dateutil==2.9.0.post0
+python_speech_features==0.6
+pytorch-lightning==2.6.5
+pytorch-metric-learning==2.9.0
+PyYAML==6.0.3
+regex==2026.5.9
+requests==2.34.2
+Resemblyzer==0.1.4
+retrying==1.4.2
+rich==15.0.0
+rotary-embedding-torch==0.8.3
+ruamel.yaml==0.18.17
+ruamel.yaml.clib==0.2.15
+safetensors==0.8.0
+scenedetect==0.6.6
+scikit-learn==1.9.0
+scipy==1.17.1
+semver==3.0.4
+sentencepiece==0.2.1
+setuptools==81.0.0
+shellingham==1.5.4
+silero-vad==6.2.1
+simplejson==4.1.1
+six==1.17.0
+sortedcontainers==2.4.0
+sounddevice==0.5.5
+soundfile==0.12.1
+soupsieve==2.8.4
+soxr==1.1.0
+speechbrain==1.1.0
+SQLAlchemy==2.0.51
+submitit==1.5.4
+sympy==1.14.0
+tensorboardX==2.6.5
+termcolor==3.3.0
+threadpoolctl==3.6.0
+tiktoken==0.13.0
+tokenizers==0.22.2
+torch==2.12.0
+torch-audiomentations==0.12.0
+torch-complex==0.4.4
+torch_pitch_shift==1.2.5
+torchaudio==2.11.0
+torchcodec==0.14.0
+torchinfo==1.8.0
+torchmetrics==1.9.0
+torchvision==0.27.0
+tqdm==4.68.3
+transformers==5.12.1
+treetable==0.2.6
+typer==0.25.1
+typing_extensions==4.15.0
+umap-learn==0.5.12
+urllib3==2.7.0
+webrtcvad==2.0.10
+xxhash==3.8.0
+yamlargparse==1.31.1
+yarl==1.24.2
+zhconv==1.4.3

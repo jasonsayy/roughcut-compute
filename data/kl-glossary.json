@@ -1,0 +1,1841 @@
+{
+  "_meta": {
+    "version": "1.1",
+    "updated": "2026-05-22",
+    "purpose": "KL / Malaysian Chinese / Thai / Hokkien / 夜場 in-place corrections for short-video transcripts. Used by duibiao pipeline AFTER whisper produces raw transcript, BEFORE Claude analysis.",
+    "match_rules": "case-insensitive; longest match wins; handles common mistranscriptions (e.g. teerak → TEER什么K / TIAK / Trick trick / TIRAK)"
+  },
+  "ocr_corrections": {
+    "定咩": {
+      "aliases": [
+        "进咩",
+        "進咩"
+      ],
+      "meaning": "(原文保留) 是嗎/還是什麼（KL/粵口語，LLM 常把「定」聽成「进」）",
+      "category": "ocr-correction",
+      "_source": "Mistral+Gemini ensemble OCR smoke test on @creator reference reel",
+      "_added": "2026-05-22"
+    },
+    "酱宽买的定咩": {
+      "aliases": [
+        "酱宽买的定咩",
+        "醬寬買的定咩",
+        "醬寬買的定",
+        "善宜天的进呼",
+        "善宽买的进峰",
+        "营宜头的进球",
+        "酱宽买的定 咩"
+      ],
+      "meaning": "(原文保留) 這麼寬買的還是怎樣（OCR/STT 從 cropped frame 嚴重 hallucinate 的整句）",
+      "category": "ocr-correction",
+      "_source": "Mistral+Gemini ensemble OCR smoke test on @creator reference reel",
+      "_added": "2026-05-22"
+    },
+    "EU Europe算法": {
+      "aliases": [
+        "EU算法",
+        "EU算你怕",
+        "EU 算法",
+        "EU 算你怕",
+        "eu算法",
+        "eu算你怕",
+        "EU Europe算法",
+        "回聲法",
+        "回声法",
+        "Europe算法",
+        "EU\nEU算法",
+        "EU\n回聲法"
+      ],
+      "meaning": "(原文保留) EU Europe 算法（LLM 常吃掉中間的 Europe 或把「算法」聽成「算你怕」）",
+      "category": "ocr-correction",
+      "_source": "Mistral+Gemini ensemble OCR smoke test on @creator reference reel",
+      "_added": "2026-05-22"
+    },
+    "EU Europe": {
+      "meaning": "Europe 歐洲（KL 中文混 EU 縮寫常見）",
+      "aliases": [
+        "EU Europe",
+        "EU 歐洲",
+        "EU europe"
+      ]
+    },
+    "你酱胖": {
+      "meaning": "你這麼胖（KL 中文「酱」=這麼）",
+      "aliases": [
+        "你酱胖",
+        "你舊胖",
+        "咬 你舊胖",
+        "解析X訊卡",
+        "吸收管理",
+        "智能手機",
+        "智慧城",
+        "解析 X 訊卡"
+      ]
+    },
+    "你有买保险吗": {
+      "meaning": "你有買保險嗎（採訪者開場質詢）",
+      "aliases": [
+        "你有买保险吗",
+        "有买保险吗",
+        "智慧城 不怕X掉啊",
+        "智慧城"
+      ]
+    },
+    "80多公斤啦": {
+      "meaning": "80 多公斤（體重，回應「腰圍嗎」的誤會）",
+      "aliases": [
+        "80多公斤吻",
+        "80多公斤啦",
+        "80多公斤呐"
+      ]
+    },
+    "80多变了": {
+      "meaning": "80 多變了（保留原意：胖了）",
+      "aliases": [
+        "80多變了",
+        "80多变了",
+        "80多要了"
+      ]
+    },
+    "因为你老婆": {
+      "meaning": "因為你老婆（連接句）",
+      "aliases": [
+        "国为你老婆",
+        "图为你老婆",
+        "圖為你老婆"
+      ]
+    },
+    "受益人放她名字": {
+      "meaning": "受益人放她（老婆）名字",
+      "aliases": [
+        "受益人放勉名字",
+        "受益人放地名字"
+      ]
+    },
+    "32啊": {
+      "meaning": "32 啊（驚訝、確認）",
+      "aliases": [
+        "32啊",
+        "32वर्ष",
+        "32周"
+      ]
+    }
+  },
+  "thai": {
+    "teerak": {
+      "aliases": [
+        "Trick trick 44",
+        "Trick trick",
+        "Tirak Trick",
+        "Trick 44",
+        "TEER什么K",
+        "teerak",
+        "TEERAK",
+        "ที่รัก",
+        "Teerak",
+        "TEERK",
+        "TIRAK",
+        "Tirak",
+        "Teer",
+        "TEER",
+        "teer",
+        "TIAK"
+      ],
+      "meaning": "親愛的（泰語 darling），夜場/暧昧关系常用",
+      "category": "term-of-endearment"
+    },
+    "siambu": {
+      "aliases": [
+        "siambu",
+        "Siambu",
+        "siam bu",
+        "暹姆",
+        "暹母"
+      ],
+      "meaning": "暹羅人/泰國人（Hokkien 對泰人的稱呼，常指夜場泰國朋友）",
+      "category": "ethnic-slang"
+    },
+    "phi": {
+      "aliases": [
+        "phi",
+        "Phi",
+        "pi"
+      ],
+      "meaning": "兄/姐（泰語對熟人尊稱）",
+      "category": "honorific"
+    },
+    "noi": {
+      "aliases": [
+        "noi",
+        "Noi",
+        "little"
+      ],
+      "meaning": "小（泰語暱稱前綴）",
+      "category": "honorific"
+    },
+    "sawatdee": {
+      "aliases": [
+        "sawatdee",
+        "sawasdee",
+        "savadi"
+      ],
+      "meaning": "你好（泰語問候）",
+      "category": "greeting"
+    },
+    "koh": {
+      "aliases": [
+        "koh khun",
+        "kop khun",
+        "kop",
+        "kob khun"
+      ],
+      "meaning": "謝謝（泰語）",
+      "category": "greeting"
+    },
+    "mai pen rai": {
+      "aliases": [
+        "mai pen rai",
+        "Mai pen rai",
+        "MAI PEN RAI",
+        "my pen rai",
+        "mai ben rai"
+      ],
+      "meaning": "沒關係/不要緊（泰語口頭禪）",
+      "category": "greeting"
+    },
+    "aroi": {
+      "aliases": [
+        "aroi",
+        "Aroi",
+        "AROI",
+        "a roi",
+        "aroy"
+      ],
+      "meaning": "好吃（泰語）",
+      "category": "general"
+    },
+    "suay": {
+      "aliases": [
+        "suay",
+        "Suay",
+        "SUAY",
+        "su way"
+      ],
+      "meaning": "漂亮（泰語形容女生）",
+      "category": "general"
+    },
+    "farang": {
+      "aliases": [
+        "farang",
+        "Farang",
+        "FARANG",
+        "falang"
+      ],
+      "meaning": "白人/西方外國人（泰語對白人的稱呼）",
+      "category": "ethnic-slang"
+    },
+    "khrap": {
+      "aliases": [
+        "khrap",
+        "krap",
+        "Krap",
+        "krub",
+        "kub"
+      ],
+      "meaning": "（泰語男性句尾敬語）",
+      "category": "honorific"
+    },
+    "kha": {
+      "aliases": [
+        "kha",
+        "ka",
+        "Kha",
+        "khaa"
+      ],
+      "meaning": "（泰語女性句尾敬語）",
+      "category": "honorific"
+    }
+  },
+  "malay_chinese_slang": {
+    "香菇": {
+      "aliases": [
+        "香菇",
+        "xianggu"
+      ],
+      "meaning": "戀人/愛人/伴侶（KL 華語俚語，源自老公>老菇>香菇的諧音）",
+      "category": "term-of-endearment",
+      "context_clue": "如果上下文提到 morning / 老顾客 / 報平安 → 100% 是戀人，不是蘑菇"
+    },
+    "小布": {
+      "aliases": [
+        "小布",
+        "xiaobu"
+      ],
+      "meaning": "男友/伴侶（KL 華語俚語）",
+      "category": "term-of-endearment"
+    },
+    "散錢": {
+      "aliases": [
+        "散錢",
+        "san qian",
+        "散钱"
+      ],
+      "meaning": "零用錢/零花錢",
+      "category": "money-slang"
+    },
+    "慈養": {
+      "aliases": [
+        "慈養",
+        "ci yang",
+        "慈养"
+      ],
+      "meaning": "供養/包養（暗指長期金錢支持關係）",
+      "category": "relationship-slang"
+    },
+    "做工": {
+      "aliases": [
+        "做工",
+        "zuo gong"
+      ],
+      "meaning": "工作（KL/Hokkien 對工作的口語）",
+      "category": "general-slang"
+    },
+    "ABS": {
+      "aliases": [
+        "ABS",
+        "abs"
+      ],
+      "meaning": "結帳/最終金額（夜場結帳俚語，從 abacus 算盤來）",
+      "category": "venue-slang"
+    },
+    "luka": {
+      "aliases": [
+        "luka",
+        "LUKA",
+        "Luka",
+        "老客"
+      ],
+      "meaning": "老顧客（Hokkien 對熟客的稱呼）",
+      "category": "nightclub-slang"
+    },
+    "international friend": {
+      "aliases": [
+        "international friend",
+        "International friend",
+        "國際友",
+        "international 友"
+      ],
+      "meaning": "外國朋友（KL 夜場對外籍恩客的委婉說法）",
+      "category": "venue-slang"
+    },
+    "VIP": {
+      "aliases": [
+        "VIP for you",
+        "VIP only",
+        "你的 VIP"
+      ],
+      "meaning": "專屬待遇/獨家服務（夜場語境暗示獨佔關係）",
+      "category": "venue-slang"
+    },
+    "category": {
+      "aliases": [
+        "category",
+        "40 個 category",
+        "40 個的 category"
+      ],
+      "meaning": "客戶分類/類別（夜場語境=被當第幾號顧客）",
+      "category": "venue-slang"
+    },
+    "no budget": {
+      "aliases": [
+        "No budget",
+        "no budget"
+      ],
+      "meaning": "沒預算/不花錢的客人",
+      "category": "venue-slang"
+    },
+    "Super 冷靜": {
+      "aliases": [
+        "Super 冷靜",
+        "super 冷静",
+        "super calm"
+      ],
+      "meaning": "完全冷漠/沒興趣的狀態",
+      "category": "venue-slang"
+    },
+    "USB": {
+      "aliases": [
+        "USB",
+        "USB 樣子",
+        "USB sample"
+      ],
+      "meaning": "提款機/印鈔機比喻（被當錢包的客人）",
+      "category": "venue-slang"
+    },
+    "CP": {
+      "aliases": [
+        "CP",
+        "CP 三千",
+        "CP 三千也 OK"
+      ],
+      "meaning": "性價比/包夜價（夜場行話，與 IT 區別 — IT=入場費，CP=包整夜）",
+      "category": "venue-money"
+    },
+    "IT": {
+      "aliases": [
+        "IT 三千",
+        "IT 啊"
+      ],
+      "meaning": "入場費/坐檯費（夜場行話）",
+      "category": "venue-money"
+    },
+    "打零": {
+      "aliases": [
+        "打零",
+        "打 0",
+        "打0"
+      ],
+      "meaning": "打折/零頭抹去/算便宜（夜場結帳行話）",
+      "category": "venue-money"
+    },
+    "馬屁": {
+      "aliases": [
+        "馬屁",
+        "马屁",
+        "ma pi"
+      ],
+      "meaning": "拍馬屁/吹捧（在地用法保留）",
+      "category": "general"
+    },
+    "做廣告": {
+      "aliases": [
+        "打廣告",
+        "打广告"
+      ],
+      "meaning": "公開講/秀出來",
+      "category": "general"
+    },
+    "形容": {
+      "aliases": [
+        "形容",
+        "xing rong"
+      ],
+      "meaning": "說/稱呼（KL 華語口語擴大用法）",
+      "category": "general"
+    },
+    "reset delete": {
+      "aliases": [
+        "reset delete",
+        "reset delete 掉",
+        "reset delete 掉睡掉"
+      ],
+      "meaning": "全部清除/不算/重新來過（中英混用口語）",
+      "category": "tech-slang"
+    },
+    "睡掉": {
+      "aliases": [
+        "睡掉",
+        "shui diao"
+      ],
+      "meaning": "刪掉/忽略（KL 在地擴大用法，與「睡覺」無關）",
+      "category": "tech-slang"
+    },
+    "memang": {
+      "aliases": [
+        "memang",
+        "Memang",
+        "MEMANG"
+      ],
+      "meaning": "確實/真的（馬來語，KL 華語常借用）",
+      "category": "malay_chinese_slang",
+      "_auto_learned": true,
+      "_first_seen": "2026-05-19"
+    },
+    "kanasai": {
+      "aliases": [
+        "kanasai",
+        "Kanasai",
+        "KANASAI",
+        "ka na sai",
+        "kan na sai",
+        "knnsai"
+      ],
+      "meaning": "髒話：去你的/該死（Hokkien 粗口，KL 常用）",
+      "category": "hokkien-slang"
+    },
+    "siao": {
+      "aliases": [
+        "siao",
+        "Siao",
+        "SIAO",
+        "siao liao",
+        "siao eh"
+      ],
+      "meaning": "瘋/神經病/誇張（Hokkien）",
+      "category": "hokkien-slang"
+    },
+    "alamak": {
+      "aliases": [
+        "alamak",
+        "Alamak",
+        "ALAMAK",
+        "a la mak",
+        "alamak eh"
+      ],
+      "meaning": "天啊/糟糕（馬來語感嘆，KL 通用）",
+      "category": "malay-loan"
+    },
+    "lah": {
+      "aliases": [
+        "lah",
+        "LAH",
+        "la",
+        "啦",
+        "Lah"
+      ],
+      "meaning": "（句尾語氣助詞，無實意，KL/星馬通用）",
+      "category": "particle"
+    },
+    "lor": {
+      "aliases": [
+        "lor",
+        "LOR",
+        "啰",
+        "囉",
+        "咯",
+        "Lor"
+      ],
+      "meaning": "（句尾語氣助詞，帶肯定/無奈，KL 通用）",
+      "category": "particle"
+    },
+    "meh": {
+      "aliases": [
+        "meh",
+        "MEH",
+        "咩",
+        "Meh"
+      ],
+      "meaning": "（句尾疑問助詞，是嗎？KL/粵語通用）",
+      "category": "particle"
+    },
+    "boh": {
+      "aliases": [
+        "boh",
+        "Boh",
+        "BOH",
+        "bo"
+      ],
+      "meaning": "沒有/沒（Hokkien）",
+      "category": "hokkien-slang"
+    },
+    "wei": {
+      "aliases": [
+        "wei",
+        "Wei",
+        "WEI",
+        "喂"
+      ],
+      "meaning": "喂/欸（KL 招呼語）",
+      "category": "particle"
+    },
+    "gao gao": {
+      "aliases": [
+        "gao gao",
+        "Gao gao",
+        "GAO GAO",
+        "kao kao",
+        "搞搞"
+      ],
+      "meaning": "很多/大力/狠狠地（Hokkien 強調語）",
+      "category": "hokkien-slang"
+    },
+    "tapau": {
+      "aliases": [
+        "tapau",
+        "Tapau",
+        "TAPAU",
+        "ta pau",
+        "打包",
+        "dabao"
+      ],
+      "meaning": "外帶/打包（馬來語借自粵語打包）",
+      "category": "malay-loan"
+    },
+    "makan": {
+      "aliases": [
+        "makan",
+        "Makan",
+        "MAKAN",
+        "ma kan",
+        "去 makan"
+      ],
+      "meaning": "吃/吃飯（馬來語）",
+      "category": "malay-loan"
+    },
+    "sayang": {
+      "aliases": [
+        "sayang",
+        "Sayang",
+        "SAYANG"
+      ],
+      "meaning": "親愛的/可惜（馬來語 darling 或感嘆）",
+      "category": "malay-loan"
+    },
+    "boleh": {
+      "aliases": [
+        "boleh",
+        "Boleh",
+        "BOLEH",
+        "bo leh",
+        "boleh lah"
+      ],
+      "meaning": "可以/行（馬來語）",
+      "category": "malay-loan"
+    },
+    "macam": {
+      "aliases": [
+        "macam",
+        "Macam",
+        "MACAM",
+        "ma cam"
+      ],
+      "meaning": "像/好像（馬來語，KL 華語常借）",
+      "category": "malay-loan"
+    },
+    "tak": {
+      "aliases": [
+        "tak",
+        "Tak",
+        "TAK",
+        "tak boleh",
+        "tak tahu"
+      ],
+      "meaning": "不/沒（馬來語否定詞）",
+      "category": "malay-loan"
+    },
+    "tahu": {
+      "aliases": [
+        "tahu",
+        "Tahu",
+        "TAHU",
+        "ta hu"
+      ],
+      "meaning": "知道（馬來語）",
+      "category": "malay-loan"
+    },
+    "jadi": {
+      "aliases": [
+        "jadi",
+        "Jadi",
+        "JADI"
+      ],
+      "meaning": "成為/那麼/搞定（馬來語）",
+      "category": "malay-loan"
+    },
+    "tanya": {
+      "aliases": [
+        "tanya",
+        "Tanya",
+        "TANYA"
+      ],
+      "meaning": "問（馬來語）",
+      "category": "malay-loan"
+    },
+    "kacau": {
+      "aliases": [
+        "kacau",
+        "Kacau",
+        "KACAU",
+        "ka cau",
+        "kacau daun"
+      ],
+      "meaning": "打擾/騷擾（馬來語）",
+      "category": "malay-loan"
+    },
+    "syok": {
+      "aliases": [
+        "syok",
+        "Syok",
+        "SYOK",
+        "shok",
+        "syiok"
+      ],
+      "meaning": "爽/過癮（馬來語，KL 華語常用）",
+      "category": "malay-loan"
+    },
+    "boss": {
+      "aliases": [
+        "boss",
+        "Boss",
+        "BOSS",
+        "boss lah",
+        "老闆 lah"
+      ],
+      "meaning": "老闆/招呼陌生人（KL 通用稱呼）",
+      "category": "general"
+    },
+    "dia": {
+      "aliases": [
+        "dia",
+        "Dia",
+        "DIA"
+      ],
+      "meaning": "他/她（馬來語第三人稱）",
+      "category": "malay-loan"
+    },
+    "kita": {
+      "aliases": [
+        "kita",
+        "Kita",
+        "KITA"
+      ],
+      "meaning": "我們（馬來語，KL 華語借用）",
+      "category": "malay-loan"
+    },
+    "lo": {
+      "aliases": [
+        "lo",
+        "LO",
+        "咯"
+      ],
+      "meaning": "（粵語句尾助詞，帶肯定，KL 通用）",
+      "category": "particle"
+    },
+    "wor": {
+      "aliases": [
+        "wor",
+        "WOR",
+        "喎",
+        "wo"
+      ],
+      "meaning": "（粵語句尾助詞，帶提醒，KL 通用）",
+      "category": "particle"
+    },
+    "ge": {
+      "aliases": [
+        "ge",
+        "GE",
+        "嘅"
+      ],
+      "meaning": "（粵語的/之，KL 粵語混用）",
+      "category": "particle"
+    },
+    "ah": {
+      "aliases": [
+        "ah",
+        "AH",
+        "啊"
+      ],
+      "meaning": "（句尾語氣助詞，KL 通用）",
+      "category": "particle"
+    },
+    "流量": {
+      "aliases": [
+        "流量",
+        "liu liang",
+        "liuliang"
+      ],
+      "meaning": "曝光/觀看數（短視頻營銷術語）",
+      "category": "marketing-slang"
+    },
+    "kol": {
+      "aliases": [
+        "kol",
+        "KOL",
+        "Kol",
+        "K.O.L"
+      ],
+      "meaning": "意見領袖/網紅（Key Opinion Leader 行話）",
+      "category": "marketing-slang"
+    },
+    "topup": {
+      "aliases": [
+        "topup",
+        "Topup",
+        "TOPUP",
+        "top up",
+        "Top up"
+      ],
+      "meaning": "充值/加值（KL 通用，crypto/手機/夜場均用）",
+      "category": "money-slang"
+    },
+    "GG": {
+      "aliases": [
+        "GG",
+        "gg",
+        "Gg"
+      ],
+      "meaning": "完了/結束（遊戲俚語 good game 衍生）",
+      "category": "internet-slang"
+    },
+    "EOD": {
+      "aliases": [
+        "EOD",
+        "eod",
+        "E.O.D"
+      ],
+      "meaning": "當日截止/收工前（End of Day 行話）",
+      "category": "marketing-slang"
+    },
+    "FOMO": {
+      "aliases": [
+        "FOMO",
+        "fomo",
+        "Fomo",
+        "F.O.M.O"
+      ],
+      "meaning": "錯失恐懼/追高心理（crypto/marketing 常用）",
+      "category": "crypto-slang"
+    },
+    "moon": {
+      "aliases": [
+        "moon",
+        "MOON",
+        "to the moon",
+        "mooning"
+      ],
+      "meaning": "幣價暴漲（crypto 行話）",
+      "category": "crypto-slang"
+    },
+    "rug": {
+      "aliases": [
+        "rug",
+        "Rug",
+        "RUG",
+        "rugged",
+        "rug pull",
+        "rugpull"
+      ],
+      "meaning": "捲款跑路/騙局崩盤（crypto 行話）",
+      "category": "crypto-slang"
+    },
+    "daddy": {
+      "aliases": [
+        "daddy",
+        "Daddy",
+        "DADDY",
+        "爹地",
+        "sugar daddy"
+      ],
+      "meaning": "金主/包養者（夜場/dating 語境暗指長期供養關係）",
+      "category": "relationship-slang"
+    },
+    "PMP": {
+      "aliases": [
+        "PMP",
+        "pmp",
+        "P.M.P"
+      ],
+      "meaning": "炮友/隨意性關係（KL 在地縮寫）",
+      "category": "relationship-slang"
+    },
+    "FWB": {
+      "aliases": [
+        "FWB",
+        "fwb",
+        "F.W.B"
+      ],
+      "meaning": "炮友（Friends With Benefits 縮寫）",
+      "category": "relationship-slang"
+    },
+    "situationship": {
+      "aliases": [
+        "situationship",
+        "Situationship",
+        "SITUATIONSHIP"
+      ],
+      "meaning": "曖昧關係/沒名分的交往",
+      "category": "relationship-slang"
+    },
+    "ML": {
+      "aliases": [
+        "ML",
+        "ml",
+        "M.L"
+      ],
+      "meaning": "做愛（make love 縮寫，KL/dating 常用）",
+      "category": "relationship-slang"
+    },
+    "TA": {
+      "aliases": [
+        "TA",
+        "ta",
+        "T.A",
+        "target audience"
+      ],
+      "meaning": "目標受眾（marketing 行話）",
+      "category": "marketing-slang"
+    },
+    "打错": {
+      "aliases": [
+        "打错",
+        "打錯",
+        "da cuo"
+      ],
+      "meaning": "（詐騙術語）裝作打錯訊息開搭話/釣魚開場",
+      "category": "scam-slang"
+    },
+    "盘": {
+      "aliases": [
+        "盘",
+        "盤",
+        "pan"
+      ],
+      "meaning": "詐騙局/組織化騙局（KL 大陸詐騙圈用語）",
+      "category": "scam-slang"
+    },
+    "杀猪盘": {
+      "aliases": [
+        "杀猪盘",
+        "殺豬盤",
+        "sha zhu pan",
+        "shazhupan"
+      ],
+      "meaning": "情感投資詐騙（先養豬再宰）",
+      "category": "scam-slang"
+    },
+    "饺子盘": {
+      "aliases": [
+        "饺子盘",
+        "餃子盤",
+        "jiaozi pan"
+      ],
+      "meaning": "短期速戰詐騙（包好就宰，相對殺豬盤週期短）",
+      "category": "scam-slang"
+    },
+    "tinder match": {
+      "aliases": [
+        "tinder match",
+        "Tinder match",
+        "TINDER MATCH",
+        "tinder 配對"
+      ],
+      "meaning": "Tinder 配對成功（dating app 常用）",
+      "category": "relationship-slang"
+    },
+    "起號": {
+      "aliases": [
+        "起號",
+        "起号",
+        "qi hao"
+      ],
+      "meaning": "建立帳號流量/從零開始做帳號（短視頻營銷術語）",
+      "category": "marketing-slang"
+    },
+    "种草": {
+      "aliases": [
+        "种草",
+        "種草",
+        "zhong cao"
+      ],
+      "meaning": "引發興趣/讓人想買（小紅書營銷術語）",
+      "category": "marketing-slang"
+    },
+    "拔草": {
+      "aliases": [
+        "拔草",
+        "ba cao"
+      ],
+      "meaning": "去買去試/打消購買念頭（兩義皆有，小紅書術語）",
+      "category": "marketing-slang"
+    },
+    "回购": {
+      "aliases": [
+        "回购",
+        "回購",
+        "hui gou"
+      ],
+      "meaning": "回頭購買/復購（電商營銷術語）",
+      "category": "marketing-slang"
+    },
+    "私域": {
+      "aliases": [
+        "私域",
+        "si yu"
+      ],
+      "meaning": "私人流量池（自有微信/社群粉絲，營銷術語）",
+      "category": "marketing-slang"
+    },
+    "公域": {
+      "aliases": [
+        "公域",
+        "gong yu"
+      ],
+      "meaning": "公共流量池（平台分發的流量，營銷術語）",
+      "category": "marketing-slang"
+    },
+    "蹭": {
+      "aliases": [
+        "蹭",
+        "ceng",
+        "蹭流量",
+        "蹭熱度"
+      ],
+      "meaning": "搭便車/借熱度（營銷術語）",
+      "category": "marketing-slang"
+    },
+    "爆": {
+      "aliases": [
+        "爆",
+        "bao",
+        "爆款",
+        "爆了"
+      ],
+      "meaning": "爆紅/熱賣（短視頻營銷術語）",
+      "category": "marketing-slang"
+    },
+    "鉤子": {
+      "aliases": [
+        "鉤子",
+        "钩子",
+        "gou zi",
+        "hook"
+      ],
+      "meaning": "開頭抓人/誘餌句（短視頻營銷術語）",
+      "category": "marketing-slang"
+    },
+    "对标": {
+      "aliases": [
+        "对标",
+        "對標",
+        "dui biao"
+      ],
+      "meaning": "拆解標竿帳號/對照學習（短視頻營銷術語）",
+      "category": "marketing-slang"
+    },
+    "aiyo": {
+      "meaning": "哎呀（Malay/Tamil 借入，無奈或驚訝）",
+      "aliases": [
+        "aiyoh",
+        "哎喲"
+      ]
+    },
+    "leh": {
+      "meaning": "句尾助詞，表撒嬌或不確定",
+      "aliases": [
+        "咧",
+        "Leh"
+      ]
+    },
+    "hor": {
+      "meaning": "句尾助詞，尋求對方認同",
+      "aliases": [
+        "哦",
+        "齁",
+        "Hor"
+      ]
+    },
+    "mah": {
+      "meaning": "句尾助詞，解釋理所當然",
+      "aliases": [
+        "嘛",
+        "Mah"
+      ]
+    },
+    "walao": {
+      "meaning": "驚嘆詞，「我靠／我的天」",
+      "aliases": [
+        "walao eh",
+        "wahlau",
+        "哇佬"
+      ]
+    },
+    "woi": {
+      "meaning": "「喂」叫人注意（Malay）",
+      "aliases": [
+        "wei",
+        "oi",
+        "喂"
+      ]
+    },
+    "apa": {
+      "meaning": "什麼（Malay）",
+      "aliases": [
+        "apa lah"
+      ]
+    },
+    "balik": {
+      "meaning": "回家／回去（Malay）",
+      "aliases": [
+        "balik kampung"
+      ]
+    },
+    "tak boleh": {
+      "meaning": "不可以／不行（Malay）",
+      "aliases": [
+        "tak bole"
+      ]
+    },
+    "mahal": {
+      "meaning": "貴（Malay）",
+      "aliases": []
+    },
+    "murah": {
+      "meaning": "便宜（Malay）",
+      "aliases": []
+    },
+    "tahan": {
+      "meaning": "忍受／撐住（Malay）",
+      "aliases": [
+        "不能 tahan"
+      ]
+    },
+    "mati": {
+      "meaning": "死／完蛋了（Malay）",
+      "aliases": [
+        "mati lah"
+      ]
+    },
+    "gila": {
+      "meaning": "瘋了／誇張（Malay）",
+      "aliases": [
+        "gila babi"
+      ]
+    },
+    "kantoi": {
+      "meaning": "被抓包／穿幫（Malay slang）",
+      "aliases": [
+        "kantoi liao"
+      ]
+    },
+    "gostan": {
+      "meaning": "倒車／退回（源 go astern）",
+      "aliases": [
+        "go stan"
+      ]
+    },
+    "tackle": {
+      "meaning": "追求異性／搞定事（KL English）",
+      "aliases": [
+        "tekel"
+      ]
+    },
+    "syiok": {
+      "meaning": "爽／很享受（Malay）",
+      "aliases": [
+        "shiok",
+        "syok"
+      ]
+    },
+    "syiok sendiri": {
+      "meaning": "自爽／自我感覺良好",
+      "aliases": [
+        "syok sendiri"
+      ]
+    },
+    "kena": {
+      "meaning": "被／中招（Malay）",
+      "aliases": [
+        "kena tangkap",
+        "kena 罵"
+      ]
+    },
+    "jio": {
+      "meaning": "邀／約（Hokkien 「招」）",
+      "aliases": [
+        "jio 出去",
+        "jio 我"
+      ]
+    },
+    "bo lui": {
+      "meaning": "沒錢（Hokkien）",
+      "aliases": [
+        "bo eng"
+      ]
+    },
+    "kaw kaw": {
+      "meaning": "很濃／很猛（Hokkien）",
+      "aliases": [
+        "kau kau"
+      ]
+    },
+    "potong stim": {
+      "meaning": "掃興（Malay）",
+      "aliases": [
+        "potong steam"
+      ]
+    },
+    "rojak": {
+      "meaning": "大雜燴／混語（Malay）",
+      "aliases": []
+    },
+    "lepak": {
+      "meaning": "閒晃／聚（Malay）",
+      "aliases": [
+        "lepak lepak"
+      ]
+    },
+    "fuyoh": {
+      "meaning": "哇噢（讚嘆）",
+      "aliases": [
+        "fuiyoh",
+        "fuiyooh"
+      ]
+    },
+    "kiri": {
+      "meaning": "左（Malay；常見「kiri kanan」=左右）",
+      "aliases": []
+    },
+    "kanan": {
+      "meaning": "右（Malay）",
+      "aliases": []
+    },
+    "kiri kanan": {
+      "meaning": "左右（Malay；常用形容動作搖擺）",
+      "aliases": []
+    }
+  },
+  "kl_venues": {
+    "LUNA": {
+      "aliases": [
+        "luna bar",
+        "LUNAR",
+        "lunar",
+        "Lunar",
+        "Luna",
+        "LUNA"
+      ],
+      "meaning": "Luna Bar — KL Pavilion 頂層知名夜店",
+      "category": "venue"
+    },
+    "TOP1": {
+      "aliases": [
+        "top one",
+        "TOP ONE",
+        "Top One",
+        "Topone",
+        "topone",
+        "TOPONE",
+        "Top 1",
+        "TOP 1",
+        "TOP1"
+      ],
+      "meaning": "TOP 1 Club — KL Pavilion 區夜店",
+      "category": "venue"
+    },
+    "Zouk": {
+      "aliases": [
+        "ZOUK",
+        "Zouk",
+        "zouk kl"
+      ],
+      "meaning": "Zouk Kuala Lumpur — KL 老牌夜店",
+      "category": "venue"
+    },
+    "Pavilion": {
+      "aliases": [
+        "Pavilion",
+        "pavilion bukit bintang"
+      ],
+      "meaning": "Pavilion KL — KL Bukit Bintang 商場區",
+      "category": "venue"
+    },
+    "Shenwah": {
+      "aliases": [
+        "Shenwah",
+        "神話",
+        "神话",
+        "shen hua"
+      ],
+      "meaning": "神話 KTV — Selangor 知名 KTV 夜場",
+      "category": "venue"
+    },
+    "Pisco": {
+      "aliases": [
+        "Pisco",
+        "PISCO",
+        "pisco bar",
+        "Pisco Bar"
+      ],
+      "meaning": "Pisco Bar — KL Changkat 拉丁風酒吧",
+      "category": "venue"
+    },
+    "Marini's": {
+      "aliases": [
+        "Marini's",
+        "Marinis",
+        "marini's on 57",
+        "Marini's on 57",
+        "MARINIS"
+      ],
+      "meaning": "Marini's on 57 — KLCC 雙子塔頂樓高空酒吧",
+      "category": "venue"
+    },
+    "Skybar": {
+      "aliases": [
+        "Skybar",
+        "Sky Bar",
+        "SKYBAR",
+        "sky bar",
+        "skybar traders"
+      ],
+      "meaning": "Sky Bar — Traders Hotel KLCC 頂樓無邊際泳池酒吧",
+      "category": "venue"
+    },
+    "Heli Lounge": {
+      "aliases": [
+        "Heli Lounge",
+        "heli lounge bar",
+        "HELI LOUNGE",
+        "heli bar"
+      ],
+      "meaning": "Heli Lounge Bar — KL Menara KH 直升機停機坪改建酒吧",
+      "category": "venue"
+    },
+    "Bunkers": {
+      "aliases": [
+        "Bunkers",
+        "BUNKERS",
+        "bunker kl",
+        "Bunker"
+      ],
+      "meaning": "Bunkers KL — TREC 區夜店",
+      "category": "venue"
+    },
+    "Bobo": {
+      "aliases": [
+        "Bobo",
+        "BOBO",
+        "bobo kl",
+        "Bobo KL"
+      ],
+      "meaning": "Bobo KL — Bangsar 駐唱酒吧",
+      "category": "venue"
+    },
+    "Sutra": {
+      "aliases": [
+        "Sutra",
+        "SUTRA",
+        "sutra club"
+      ],
+      "meaning": "Sutra Club — KL 知名夜店",
+      "category": "venue"
+    },
+    "Voodoo": {
+      "aliases": [
+        "Voodoo",
+        "VOODOO",
+        "voodoo kl",
+        "Voodoo KL"
+      ],
+      "meaning": "Voodoo KL — KL 夜店",
+      "category": "venue"
+    },
+    "Changkat": {
+      "aliases": [
+        "Changkat",
+        "CHANGKAT",
+        "Changkat Bukit Bintang",
+        "changkat bb"
+      ],
+      "meaning": "Changkat Bukit Bintang — KL 酒吧街",
+      "category": "venue"
+    },
+    "TREC": {
+      "aliases": [
+        "TREC",
+        "Trec",
+        "trec kl"
+      ],
+      "meaning": "TREC KL — Jalan Tun Razak 夜生活集中區",
+      "category": "venue"
+    },
+    "Bangsar": {
+      "aliases": [
+        "Bangsar",
+        "BANGSAR",
+        "bangsar village",
+        "bangsar kl"
+      ],
+      "meaning": "Bangsar — KL 西區酒吧/餐廳生活區",
+      "category": "venue"
+    },
+    "Mont Kiara": {
+      "aliases": [
+        "Mont Kiara",
+        "MONT KIARA",
+        "mont'kiara",
+        "mk kl"
+      ],
+      "meaning": "Mont Kiara — KL 高端公寓區，外籍/華人聚居",
+      "category": "venue"
+    }
+  },
+  "common_misheard_english": {
+    "good morning": {
+      "aliases": [
+        "GOOD MORNING",
+        "good morning 叨",
+        "morning 叨"
+      ],
+      "meaning": "(原文保留) 早安問候",
+      "category": "common-en"
+    },
+    "customer": {
+      "aliases": [
+        "CUSTOMER",
+        "Customer",
+        "luka customer",
+        "LUKA CUSTOMER"
+      ],
+      "meaning": "客人/熟客",
+      "category": "common-en"
+    },
+    "Understand": {
+      "aliases": [
+        "Understand",
+        "懂嗎",
+        "Understand?"
+      ],
+      "meaning": "懂嗎/明白嗎（混語句尾）",
+      "category": "common-en"
+    },
+    "Sorry": {
+      "aliases": [
+        "Sorry",
+        "SORRY"
+      ],
+      "meaning": "(原文保留)",
+      "category": "common-en"
+    },
+    "actually": {
+      "aliases": [
+        "actually",
+        "Actually",
+        "ACTUALLY"
+      ],
+      "meaning": "其實（KL 中英混語句首常用）",
+      "category": "common-en"
+    },
+    "anyway": {
+      "aliases": [
+        "anyway",
+        "Anyway",
+        "ANYWAY"
+      ],
+      "meaning": "總之/無論如何（混語轉折）",
+      "category": "common-en"
+    },
+    "basically": {
+      "aliases": [
+        "basically",
+        "Basically",
+        "BASICALLY"
+      ],
+      "meaning": "基本上（KL 華語混用）",
+      "category": "common-en"
+    },
+    "confirm": {
+      "aliases": [
+        "confirm",
+        "Confirm",
+        "CONFIRM",
+        "confirm plus chop"
+      ],
+      "meaning": "確定/肯定（KL 通用）",
+      "category": "common-en"
+    },
+    "cancel": {
+      "aliases": [
+        "cancel",
+        "Cancel",
+        "CANCEL"
+      ],
+      "meaning": "取消（KL 通用，動詞）",
+      "category": "common-en"
+    },
+    "share": {
+      "aliases": [
+        "share",
+        "Share",
+        "SHARE"
+      ],
+      "meaning": "分享/分攤（KL 混語常用）",
+      "category": "common-en"
+    },
+    "settle": {
+      "aliases": [
+        "settle",
+        "Settle",
+        "SETTLE"
+      ],
+      "meaning": "搞定/解決（KL 通用，動詞）",
+      "category": "common-en"
+    },
+    "support": {
+      "aliases": [
+        "support",
+        "Support",
+        "SUPPORT"
+      ],
+      "meaning": "支持/捧場（KL 通用）",
+      "category": "common-en"
+    },
+    "promote": {
+      "aliases": [
+        "promote",
+        "Promote",
+        "PROMOTE",
+        "promotion"
+      ],
+      "meaning": "推廣/促銷（KL 通用）",
+      "category": "common-en"
+    },
+    "feel": {
+      "aliases": [
+        "feel",
+        "Feel",
+        "FEEL",
+        "no feel",
+        "got feel"
+      ],
+      "meaning": "感覺（KL 中英混語句中常用）",
+      "category": "common-en"
+    },
+    "vibe": {
+      "aliases": [
+        "vibe",
+        "Vibe",
+        "VIBE",
+        "vibes"
+      ],
+      "meaning": "氛圍/感覺（KL 夜場常用）",
+      "category": "common-en"
+    }
+  },
+  "speaker_pattern_hints": {
+    "question_starters": [
+      "他是你的誰啊",
+      "他叫你什麼",
+      "你有去過",
+      "工錢多少錢",
+      "幾時",
+      "什麼時候",
+      "為什麼",
+      "怎麼樣",
+      "有沒有",
+      "你跟他",
+      "他跟你",
+      "懂嗎",
+      "可以嗎"
+    ],
+    "answer_starters": [
+      "他叫我",
+      "他 tut 了",
+      "他是",
+      "我感覺",
+      "我覺得",
+      "其實",
+      "我那個",
+      "他有",
+      "他來",
+      "我以為",
+      "我那散錢"
+    ],
+    "hint": "如果一段話含 question_starter 且另一段含 answer_starter，幾乎肯定是對話。問句通常更短、答句通常更長、有情境描述。"
+  },
+  "cantonese_kl": {
+    "sui": {
+      "meaning": "衰／倒霉（粵）",
+      "aliases": [
+        "衰仔",
+        "衰咗"
+      ]
+    },
+    "kepoh": {
+      "meaning": "雞婆／多管閒事（粵）",
+      "aliases": [
+        "雞婆",
+        "kaypoh"
+      ]
+    },
+    "kiasu": {
+      "meaning": "怕輸（閩+粵共用）",
+      "aliases": [
+        "驚輸"
+      ]
+    },
+    "kiasi": {
+      "meaning": "怕死（閩+粵共用）",
+      "aliases": [
+        "驚死"
+      ]
+    },
+    "yum cha": {
+      "meaning": "飲茶／聚一聚（粵）",
+      "aliases": [
+        "飲茶"
+      ]
+    },
+    "leng zai": {
+      "meaning": "靚仔／帥哥（粵）",
+      "aliases": [
+        "靚仔"
+      ]
+    },
+    "leng lui": {
+      "meaning": "靚女／美女（粵）",
+      "aliases": [
+        "靚女"
+      ]
+    },
+    "gao dim": {
+      "meaning": "搞掂／搞定（粵）",
+      "aliases": [
+        "搞掂"
+      ]
+    },
+    "pok kai": {
+      "meaning": "扑街／混蛋（粵）",
+      "aliases": [
+        "扑街"
+      ]
+    },
+    "好彩": {
+      "meaning": "幸好（粵）",
+      "aliases": [
+        "ho choy"
+      ]
+    },
+    "唔該": {
+      "meaning": "謝謝／勞煩（粵）",
+      "aliases": [
+        "m goi"
+      ]
+    },
+    "點解": {
+      "meaning": "為什麼（粵）",
+      "aliases": [
+        "dim kai"
+      ]
+    }
+  },
+  "hokkien_kl": {
+    "siambu": {
+      "meaning": "泰國人/暹羅人（Hokkien；KL 夜場常指泰國女性朋友）",
+      "aliases": [
+        "siam bu",
+        "暹母",
+        "Siambu",
+        "SIAMBU"
+      ]
+    },
+    "siam": {
+      "meaning": "暹羅／泰國（Hokkien）",
+      "aliases": [
+        "暹"
+      ]
+    },
+    "ah beng": {
+      "meaning": "阿明／華人小混混（Hokkien）",
+      "aliases": [
+        "阿 beng"
+      ]
+    },
+    "ah lian": {
+      "meaning": "阿蓮／華人辣妹（Hokkien）",
+      "aliases": [
+        "阿蓮"
+      ]
+    },
+    "ang moh": {
+      "meaning": "紅毛／白人（Hokkien）",
+      "aliases": [
+        "紅毛"
+      ]
+    },
+    "sibeh": {
+      "meaning": "非常／超級（Hokkien 程度副詞）",
+      "aliases": [
+        "si beh",
+        "死爸"
+      ]
+    },
+    "song": {
+      "meaning": "爽（Hokkien）",
+      "aliases": [
+        "爽 song"
+      ]
+    },
+    "pai seh": {
+      "meaning": "不好意思／歹勢（Hokkien）",
+      "aliases": [
+        "paiseh",
+        "歹勢"
+      ]
+    },
+    "swee": {
+      "meaning": "美／漂亮（Hokkien）",
+      "aliases": [
+        "sui swee"
+      ]
+    },
+    "tio": {
+      "meaning": "中了／對了（Hokkien）",
+      "aliases": [
+        "tio liao"
+      ]
+    },
+    "liao": {
+      "meaning": "了（Hokkien 句尾完成式）",
+      "aliases": []
+    },
+    "kaki": {
+      "meaning": "同伴／隊友（Hokkien/Malay）",
+      "aliases": [
+        "kaki lang"
+      ]
+    },
+    "lim kopi": {
+      "meaning": "喝咖啡／約聊（Hokkien）",
+      "aliases": [
+        "lim teh"
+      ]
+    },
+    "ho seh": {
+      "meaning": "很好（Hokkien 「好勢」）",
+      "aliases": [
+        "ho seh bo"
+      ]
+    },
+    "bo jio": {
+      "meaning": "不約我（Hokkien；抱怨用）",
+      "aliases": [
+        "boh jio"
+      ]
+    }
+  },
+  "thai_nightlife": {
+    "phi": {
+      "meaning": "哥／姐（泰語尊稱）",
+      "aliases": [
+        "pi",
+        "พี่"
+      ]
+    },
+    "nong": {
+      "meaning": "弟／妹（泰語）",
+      "aliases": [
+        "น้อง"
+      ]
+    },
+    "kha": {
+      "meaning": "女性句尾敬語（泰）",
+      "aliases": [
+        "ka",
+        "ค่ะ"
+      ]
+    },
+    "khrap": {
+      "meaning": "男性句尾敬語（泰）",
+      "aliases": [
+        "krap",
+        "ครับ"
+      ]
+    },
+    "bukha": {
+      "meaning": "口活／夜場服務（泰俚，慎用）",
+      "aliases": [
+        "bu kha"
+      ]
+    },
+    "sawadee": {
+      "meaning": "你好（泰）",
+      "aliases": [
+        "sawadee kha",
+        "sawadee khrap"
+      ]
+    },
+    "mai pen rai": {
+      "meaning": "沒關係（泰）",
+      "aliases": []
+    },
+    "aroy": {
+      "meaning": "好吃（泰）",
+      "aliases": [
+        "aroi"
+      ]
+    },
+    "farang": {
+      "meaning": "白人外國人（泰）",
+      "aliases": []
+    },
+    "ka thoey": {
+      "meaning": "人妖／跨性別（泰）",
+      "aliases": [
+        "ladyboy"
+      ]
+    }
+  },
+  "modern_internet": {
+    "酱": {
+      "meaning": "這樣（中網/KL「醬」）",
+      "aliases": [
+        "醬",
+        "醬紫",
+        "醬樣",
+        "醬咁"
+      ]
+    },
+    "罢了": {
+      "meaning": "只是／而已（中網）",
+      "aliases": [
+        "罷了"
+      ]
+    },
+    "醬寬": {
+      "meaning": "這麼寬／這麼多（KL 中網混）",
+      "aliases": [
+        "酱宽",
+        "醬寬",
+        "酱寬"
+      ]
+    },
+    "TA": {
+      "meaning": "Target Audience／目標受眾（行銷術語）",
+      "aliases": [
+        "target audience"
+      ]
+    },
+    "對標": {
+      "meaning": "對比參考成功案例（中網行銷）",
+      "aliases": [
+        "对标"
+      ]
+    },
+    "種草": {
+      "meaning": "推薦並引發購買慾（小紅書）",
+      "aliases": [
+        "种草"
+      ]
+    },
+    "破防": {
+      "meaning": "心防被擊穿（中網）",
+      "aliases": []
+    },
+    "上頭": {
+      "meaning": "上癮／沉迷（中網）",
+      "aliases": [
+        "上头"
+      ]
+    },
+    "yyds": {
+      "meaning": "永遠的神（中網）",
+      "aliases": [
+        "永远的神"
+      ]
+    },
+    "emo": {
+      "meaning": "情緒低落（中網）",
+      "aliases": [
+        "emo 了"
+      ]
+    },
+    "硬控": {
+      "meaning": "強行吸睛（中網）",
+      "aliases": [
+        "硬控 N 秒"
+      ]
+    }
+  }
+}

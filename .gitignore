@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+_mergedvenv/
+_stale/
+_cg_*
+Light-ASD/demo/
+analysis/
+_citest*.json
+*.log
+*.avi
+*.mp4
+*.wav
+*.m4a
+.DS_Store
